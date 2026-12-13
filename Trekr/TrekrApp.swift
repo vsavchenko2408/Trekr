@@ -6,12 +6,23 @@
 //
 
 import SwiftUI
+import Foundation
+
+/// Ключі налаштувань (@AppStorage)
+enum SettingsKey {
+    static let loadLimit = "loadLimit"
+    static let hideNoDistance = "hideNoDistance"
+    static let listFilter = "listFilter"
+}
 
 @main
 struct TrekrApp: App {
+    @StateObject private var model = WorkoutStore()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(model)
         }
     }
 }
